@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroAtlas — Explorador del Cerebro Humano</title>
+  <meta name="description" content="Explora las áreas y partes del cerebro humano en 3D interactivo: lóbulos, funciones, estructuras cerebrales detalladas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Particles background -->
+  <div id="particles-container"></div>
+
+  <!-- Header -->
+  <header class="header" id="main-header">
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="url(#grad)" stroke-width="2"/>
+            <path d="M10 20 Q15 10 20 20 Q25 30 30 20" stroke="url(#grad2)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M12 15 Q20 8 28 15" stroke="#a78bfa" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M12 25 Q20 32 28 25" stroke="#818cf8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#c084fc"/>
+              </linearGradient>
+              <linearGradient id="grad2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Neuro<span class="logo-accent">Atlas</span></span>
+      </div>
+      <nav class="nav" id="main-nav">
+        <a href="#" class="nav-link active" data-view="explorer" id="nav-explorer">Explorador</a>
+        <a href="#" class="nav-link" data-view="regions" id="nav-regions">Regiones</a>
+        <a href="#" class="nav-link" data-view="quiz" id="nav-quiz">Quiz</a>
+      </nav>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        <span>Interactivo</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="view-explorer">
+    <div class="hero-text">
+      <h1 class="hero-title">
+        Explora el <span class="gradient-text">Cerebro Humano</span>
+      </h1>
+      <p class="hero-subtitle">
+        Haz clic en cualquier región del cerebro para descubrir su nombre, ubicación y funciones.
+        Una experiencia visual e interactiva para aprender neuroanatomía.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">14</span>
+          <span class="stat-label">Regiones</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">86B</span>
+          <span class="stat-label">Neuronas</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Interactivo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brain SVG Interactive -->
+    <div class="brain-container" id="brain-container">
+      <div class="brain-glow"></div>
+      <svg class="brain-svg" id="brain-svg" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background glow effect -->
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <filter id="glow-strong">
+            <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <radialGradient id="frontalGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#818cf8" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#6366f1" stop-opacity="0.7"/>
+          </radialGradient>
+          <radialGradient id="parietalGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#34d399" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#059669" stop-opacity="0.7"/>
+          </radialGradient>
+          <radialGradient id="temporalGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#d97706" stop-opacity="0.7"/>
+          </radialGradient>
+          <radialGradient id="occipitalGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f87171" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#dc2626" stop-opacity="0.7"/>
+          </radialGradient>
+          <radialGradient id="cerebellumGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#0891b2" stop-opacity="0.7"/>
+          </radialGradient>
+          <radialGradient id="brainstemGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fb923c" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#ea580c" stop-opacity="0.7"/>
+          </radialGradient>
+          <radialGradient id="corpusGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c084fc" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#9333ea" stop-opacity="0.7"/>
+          </radialGradient>
+          <radialGradient id="thalamusGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f472b6" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#db2777" stop-opacity="0.7"/>
+          </radialGradient>
+          <linearGradient id="brainBaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#0f172a" stop-opacity="0.8"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Brain outer shape (base) -->
+        <ellipse cx="420" cy="270" rx="320" ry="240" fill="url(#brainBaseGrad)" stroke="#334155" stroke-width="1.5" opacity="0.4"/>
+
+        <!-- ===== LÓBULO FRONTAL ===== -->
+        <path id="region-frontal"
+          class="brain-region"
+          data-region="frontal"
+          d="M150,180 Q180,100 260,80 Q330,65 390,75 Q440,80 460,110 Q470,130 465,160 Q460,185 440,200 Q400,220 360,225 Q310,228 270,215 Q220,200 190,185 Z"
+          fill="url(#frontalGrad)"
+          stroke="#818cf8"
+          stroke-width="2"
+        />
+
+        <!-- ===== LÓBULO PARIETAL ===== -->
+        <path id="region-parietal"
+          class="brain-region"
+          data-region="parietal"
+          d="M460,110 Q520,90 580,100 Q630,110 650,140 Q665,165 660,195 Q655,225 635,240 Q600,255 560,255 Q510,255 475,240 Q450,228 440,200 Q460,185 465,160 Z"
+          fill="url(#parietalGrad)"
+          stroke="#34d399"
+          stroke-width="2"
+        />
+
+        <!-- ===== LÓBULO TEMPORAL ===== -->
+        <path id="region-temporal"
+          class="brain-region"
+          data-region="temporal"
+          d="M190,185 Q220,200 270,215 Q310,228 360,225 Q370,240 365,265 Q360,300 340,330 Q310,360 275,365 Q240,370 215,350 Q185,325 175,295 Q165,265 170,235 Z"
+          fill="url(#temporalGrad)"
+          stroke="#fbbf24"
+          stroke-width="2"
+        />
+
+        <!-- ===== LÓBULO OCCIPITAL ===== -->
+        <path id="region-occipital"
+          class="brain-region"
+          data-region="occipital"
+          d="M635,240 Q665,255 685,285 Q700,315 695,350 Q688,380 665,400 Q640,418 608,415 Q575,410 550,390 Q520,368 510,340 Q500,310 505,280 Q510,255 560,255 Q600,255 635,240 Z"
+          fill="url(#occipitalGrad)"
+          stroke="#f87171"
+          stroke-width="2"
+        />
+
+        <!-- ===== CEREBELO ===== -->
+        <path id="region-cerebellum"
+          class="brain-region"
+          data-region="cerebellum"
+          d="M510,340 Q530,368 555,390 Q578,408 608,415 Q632,420 655,415 Q665,430 655,455 Q640,480 610,490 Q575,498 540,488 Q505,475 485,450 Q462,422 460,395 Q458,370 470,355 Z"
+          fill="url(#cerebellumGrad)"
+          stroke="#22d3ee"
+          stroke-width="2"
+        />
+
+        <!-- ===== TALLO CEREBRAL (BRAINSTEM) ===== -->
+        <path id="region-brainstem"
+          class="brain-region"
+          data-region="brainstem"
+          d="M420,370 Q440,365 460,395 Q462,422 462,450 Q462,478 455,500 Q448,522 435,530 Q422,538 408,530 Q394,520 388,498 Q382,474 385,448 Q388,420 395,395 Q400,375 420,370 Z"
+          fill="url(#brainstemGrad)"
+          stroke="#fb923c"
+          stroke-width="2"
+        />
+
+        <!-- ===== CUERPO CALLOSO ===== -->
+        <path id="region-corpus"
+          class="brain-region"
+          data-region="corpus"
+          d="M330,230 Q365,238 400,235 Q435,232 460,220 Q468,235 465,252 Q462,268 448,275 Q420,282 390,280 Q355,278 335,265 Q322,255 325,242 Z"
+          fill="url(#corpusGrad)"
+          stroke="#c084fc"
+          stroke-width="2"
+        />
+
+        <!-- ===== TÁLAMO ===== -->
+        <ellipse id="region-thalamus"
+          class="brain-region"
+          data-region="thalamus"
+          cx="450" cy="310" rx="52" ry="38"
+          fill="url(#thalamusGrad)"
+          stroke="#f472b6"
+          stroke-width="2"
+        />
+
+        <!-- ===== HIPOTÁLAMO ===== -->
+        <ellipse id="region-hypothalamus"
+          class="brain-region"
+          data-region="hypothalamus"
+          cx="400" cy="348" rx="40" ry="28"
+          fill="#a78bfa"
+          stroke="#7c3aed"
+          stroke-width="2"
+          opacity="0.85"
+        />
+
+        <!-- ===== AMÍGDALA ===== -->
+        <ellipse id="region-amygdala"
+          class="brain-region"
+          data-region="amygdala"
+          cx="305" cy="320" rx="34" ry="24"
+          fill="#fb7185"
+          stroke="#e11d48"
+          stroke-width="2"
+          opacity="0.85"
+        />
+
+        <!-- ===== HIPOCAMPO ===== -->
+        <path id="region-hippocampus"
+          class="brain-region"
+          data-region="hippocampus"
+          d="M270,355 Q290,340 315,345 Q338,350 345,368 Q350,385 335,395 Q315,405 292,398 Q270,390 262,374 Z"
+          fill="#4ade80"
+          stroke="#16a34a"
+          stroke-width="2"
+          opacity="0.85"
+        />
+
+        <!-- ===== ÍNSULA ===== -->
+        <ellipse id="region-insula"
+          class="brain-region"
+          data-region="insula"
+          cx="368" cy="270" rx="28" ry="22"
+          fill="#38bdf8"
+          stroke="#0369a1"
+          stroke-width="2"
+          opacity="0.85"
+        />
+
+        <!-- ===== CORTEZA MOTORA ===== -->
+        <path id="region-motor"
+          class="brain-region"
+          data-region="motor"
+          d="M440,200 Q475,185 510,190 Q535,195 540,215 Q542,232 525,242 Q505,252 478,250 Q455,248 442,235 Z"
+          fill="#facc15"
+          stroke="#ca8a04"
+          stroke-width="2"
+          opacity="0.85"
+        />
+
+        <!-- ===== CORTEZA VISUAL ===== -->
+        <ellipse id="region-visual"
+          class="brain-region"
+          data-region="visual"
+          cx="622" cy="305" rx="36" ry="28"
+          fill="#f97316"
+          stroke="#c2410c"
+          stroke-width="2"
+          opacity="0.85"
+        />
+
+        <!-- Sulci lines (brain folds) -->
+        <g class="sulci" stroke="#0f172a" stroke-width="1" opacity="0.4" fill="none">
+          <path d="M220,150 Q260,140 310,150"/>
+          <path d="M200,165 Q250,155 300,165"/>
+          <path d="M220,175 Q270,168 320,175"/>
+          <path d="M480,120 Q530,115 580,125"/>
+          <path d="M490,140 Q540,133 585,143"/>
+          <path d="M500,158 Q550,152 590,162"/>
+          <path d="M540,270 Q580,260 625,268"/>
+          <path d="M535,285 Q575,276 620,284"/>
+          <path d="M230,280 Q260,272 300,280"/>
+          <path d="M225,300 Q255,292 295,300"/>
+          <path d="M540,380 Q575,370 615,378"/>
+          <path d="M535,400 Q570,390 612,398"/>
+          <path d="M535,420 Q570,410 610,418"/>
+        </g>
+
+        <!-- Connector lines (dotted) from regions to labels -->
+        <g class="connectors" opacity="0.6">
+          <line class="connector" x1="270" y1="140" x2="180" y2="50" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line class="connector" x1="580" y1="140" x2="700" y2="55" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line class="connector" x1="260" y1="300" x2="100" y2="330" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line class="connector" x1="670" y1="330" x2="800" y2="310" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line class="connector" x1="580" y1="430" x2="730" y2="460" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line class="connector" x1="425" y1="460" x2="320" y2="510" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="4,3"/>
+        </g>
+
+        <!-- Floating Labels on SVG -->
+        <!-- Frontal -->
+        <g class="svg-label" data-region="frontal" style="cursor:pointer">
+          <rect x="100" y="25" width="155" height="36" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" opacity="0.9"/>
+          <text x="177" y="40" text-anchor="middle" fill="#818cf8" font-family="Inter" font-size="11" font-weight="600">Lóbulo Frontal</text>
+          <circle cx="180" cy="50" r="3" fill="#818cf8" opacity="0.7"/>
+        </g>
+
+        <!-- Parietal -->
+        <g class="svg-label" data-region="parietal" style="cursor:pointer">
+          <rect x="618" y="25" width="160" height="36" rx="8" fill="#0f2e24" stroke="#34d399" stroke-width="1.5" opacity="0.9"/>
+          <text x="698" y="40" text-anchor="middle" fill="#34d399" font-family="Inter" font-size="11" font-weight="600">Lóbulo Parietal</text>
+          <circle cx="698" cy="50" r="3" fill="#34d399" opacity="0.7"/>
+        </g>
+
+        <!-- Temporal -->
+        <g class="svg-label" data-region="temporal" style="cursor:pointer">
+          <rect x="20" y="310" width="155" height="36" rx="8" fill="#2d1f00" stroke="#fbbf24" stroke-width="1.5" opacity="0.9"/>
+          <text x="97" y="325" text-anchor="middle" fill="#fbbf24" font-family="Inter" font-size="11" font-weight="600">Lóbulo Temporal</text>
+          <circle cx="97" cy="338" r="3" fill="#fbbf24" opacity="0.7"/>
+        </g>
+
+        <!-- Occipital -->
+        <g class="svg-label" data-region="occipital" style="cursor:pointer">
+          <rect x="730" y="292" width="155" height="36" rx="8" fill="#2d0000" stroke="#f87171" stroke-width="1.5" opacity="0.9"/>
+          <text x="807" y="307" text-anchor="middle" fill="#f87171" font-family="Inter" font-size="11" font-weight="600">Lóbulo Occipital</text>
+          <circle cx="807" cy="320" r="3" fill="#f87171" opacity="0.7"/>
+        </g>
+
+        <!-- Cerebellum -->
+        <g class="svg-label" data-region="cerebellum" style="cursor:pointer">
+          <rect x="683" y="445" width="120" height="36" rx="8" fill="#001a1f" stroke="#22d3ee" stroke-width="1.5" opacity="0.9"/>
+          <text x="743" y="460" text-anchor="middle" fill="#22d3ee" font-family="Inter" font-size="11" font-weight="600">Cerebelo</text>
+          <circle cx="743" cy="473" r="3" fill="#22d3ee" opacity="0.7"/>
+        </g>
+
+        <!-- Brainstem -->
+        <g class="svg-label" data-region="brainstem" style="cursor:pointer">
+          <rect x="220" y="495" width="150" height="36" rx="8" fill="#2d0f00" stroke="#fb923c" stroke-width="1.5" opacity="0.9"/>
+          <text x="295" y="510" text-anchor="middle" fill="#fb923c" font-family="Inter" font-size="11" font-weight="600">Tallo Cerebral</text>
+          <circle cx="295" cy="523" r="3" fill="#fb923c" opacity="0.7"/>
+        </g>
+
+        <!-- Pulse animation circles for key regions -->
+        <circle class="pulse-dot" cx="280" cy="155" r="5" fill="#818cf8"/>
+        <circle class="pulse-dot" cx="580" cy="160" r="5" fill="#34d399"/>
+        <circle class="pulse-dot" cx="258" cy="305" r="5" fill="#fbbf24"/>
+        <circle class="pulse-dot" cx="665" cy="330" r="5" fill="#f87171"/>
+        <circle class="pulse-dot" cx="580" cy="440" r="5" fill="#22d3ee"/>
+        <circle class="pulse-dot" cx="432" cy="450" r="5" fill="#fb923c"/>
+        <circle class="pulse-dot" cx="395" cy="260" r="5" fill="#c084fc"/>
+        <circle class="pulse-dot" cx="450" cy="310" r="5" fill="#f472b6"/>
+      </svg>
+
+      <!-- Tooltip floating -->
+      <div class="brain-tooltip" id="brain-tooltip">
+        <div class="tooltip-header">
+          <div class="tooltip-color" id="tooltip-color"></div>
+          <span id="tooltip-name">Haz clic en una región</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Panel -->
+  <div class="info-panel" id="info-panel">
+    <div class="panel-placeholder" id="panel-placeholder">
+      <div class="placeholder-icon">🧠</div>
+      <p>Selecciona una región del cerebro para ver información detallada</p>
+    </div>
+    <div class="panel-content" id="panel-content" style="display:none">
+      <div class="panel-header">
+        <div class="panel-color-bar" id="panel-color-bar"></div>
+        <div class="panel-title-group">
+          <h2 class="panel-title" id="panel-title">Región</h2>
+          <span class="panel-subtitle" id="panel-subtitle">Subtítulo</span>
+        </div>
+        <button class="close-btn" id="close-panel-btn" aria-label="Cerrar panel">✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="info-section">
+          <h3 class="section-heading"><span class="section-icon">📍</span> Ubicación</h3>
+          <p class="section-text" id="panel-location"></p>
+        </div>
+        <div class="info-section">
+          <h3 class="section-heading"><span class="section-icon">⚡</span> Funciones Principales</h3>
+          <ul class="function-list" id="panel-functions"></ul>
+        </div>
+        <div class="info-section">
+          <h3 class="section-heading"><span class="section-icon">🔬</span> Datos Interesantes</h3>
+          <div class="facts-grid" id="panel-facts"></div>
+        </div>
+        <div class="info-section">
+          <h3 class="section-heading"><span class="section-icon">⚠️</span> Lesiones / Alteraciones</h3>
+          <p class="section-text" id="panel-damage"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Regions Grid View -->
+  <section class="regions-view" id="view-regions" style="display:none">
+    <div class="section-header">
+      <h2>Todas las Regiones Cerebrales</h2>
+      <p>Explora cada estructura y aprende sus funciones</p>
+    </div>
+    <div class="regions-grid" id="regions-grid"></div>
+  </section>
+
+  <!-- Quiz View -->
+  <section class="quiz-view" id="view-quiz" style="display:none">
+    <div class="section-header">
+      <h2>🧩 Quiz Cerebral</h2>
+      <p>Pon a prueba tu conocimiento sobre el cerebro humano</p>
+    </div>
+    <div class="quiz-container" id="quiz-container">
+      <div class="quiz-progress">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+        <span class="quiz-progress-text" id="quiz-progress-text">Pregunta 1 / 10</span>
+      </div>
+      <div class="quiz-score-display">
+        <span class="score-label">Puntaje: </span>
+        <span class="score-value" id="quiz-score">0</span>
+      </div>
+      <div class="quiz-card" id="quiz-card">
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" style="display:none"></div>
+      </div>
+      <div class="quiz-result" id="quiz-result" style="display:none">
+        <div class="result-emoji" id="result-emoji"></div>
+        <h3 id="result-title"></h3>
+        <p id="result-text"></p>
+        <div class="result-score">
+          <span id="final-score"></span>
+          <span>/10</span>
+        </div>
+        <button class="restart-btn" id="restart-quiz-btn">Jugar de Nuevo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>NeuroAtlas &copy; 2024 — Explorador del Cerebro Humano</p>
+    <p class="footer-sub">Contenido educativo basado en neuroanatomía clínica</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
